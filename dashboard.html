@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>نظام إدارة المحلات - لوحة التحكم</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="dashboard-container">
+      <!-- الشريط الجانبي -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <h2>نظام إدارة المحلات</h2>
+          <p id="currentUserName">مرحباً، Admin</p>
+        </div>
+        <nav class="sidebar-nav">
+          <ul>
+            <li>
+              <a href="#" class="nav-link active" data-section="dashboard"
+                >لوحة التحكم</a
+              >
+            </li>
+            <li>
+              <a href="#" class="nav-link" data-section="products">المنتجات</a>
+            </li>
+            <li>
+              <a href="#" class="nav-link" data-section="sales">المبيعات</a>
+            </li>
+            <li>
+              <a href="#" class="nav-link" data-section="returns">المرتجعات</a>
+            </li>
+            <li>
+              <a href="#" class="nav-link" data-section="invoices">الفواتير</a>
+            </li>
+            <li>
+              <a href="#" class="nav-link" data-section="customers">العملاء</a>
+            </li>
+            <li>
+              <a href="#" class="nav-link" data-section="users">المستخدمين</a>
+            </li>
+            <li>
+              <a href="#" class="nav-link" data-section="reports">التقارير</a>
+            </li>
+            <li>
+              <a href="#" class="nav-link" data-section="backup"
+                >النسخ الاحتياطي</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="sidebar-footer">
+          <button id="logoutBtn" class="logout-btn">تسجيل الخروج</button>
+        </div>
+      </aside>
+
+      <!-- المحتوى الرئيسي -->
+      <main class="main-content">
+        <header class="content-header">
+          <h1 id="contentTitle">لوحة التحكم</h1>
+          <div class="header-actions">
+            <button id="printBtn" class="btn hidden">طباعة</button>
+            <button id="exportPdfBtn" class="btn hidden">تصدير PDF</button>
+          </div>
+        </header>
+
+        <div class="content-sections">
+          <!-- قسم لوحة التحكم -->
+          <section id="dashboard-section" class="content-section active">
+            <div class="stats-cards">
+              <div class="stat-card animate-card">
+                <div class="stat-icon">
+                  <i>💰</i>
+                </div>
+                <h3>إجمالي المبيعات</h3>
+                <p id="totalSales">0 ر.س</p>
+              </div>
+              <div class="stat-card animate-card">
+                <div class="stat-icon">
+                  <i>📦</i>
+                </div>
+                <h3>عدد المنتجات</h3>
+                <p id="totalProducts">0</p>
+              </div>
+              <div class="stat-card animate-card">
+                <div class="stat-icon">
+                  <i>👥</i>
+                </div>
+                <h3>عدد العملاء</h3>
+                <p id="totalCustomers">0</p>
+              </div>
+              <div class="stat-card animate-card">
+                <div class="stat-icon">
+                  <i>🧾</i>
+                </div>
+                <h3>الفواتير اليوم</h3>
+                <p id="todayInvoices">0</p>
+              </div>
+            </div>
+            <div class="dashboard-charts">
+              <div class="chart-container">
+                <canvas id="dashboardChart"></canvas>
+              </div>
+            </div>
+            <div class="recent-activities">
+              <h2>أحدث المعاملات</h2>
+              <table id="recentTransactions">
+                <thead>
+                  <tr>
+                    <th>رقم الفاتورة</th>
+                    <th>التاريخ</th>
+                    <th>العميل</th>
+                    <th>المبلغ</th>
+                    <th>الحالة</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- سيتم ملء هذا الجدول بواسطة JavaScript -->
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- قسم المنتجات -->
+          <section id="products-section" class="content-section">
+            <div class="section-header">
+              <h2>إدارة المنتجات</h2>
+              <button id="addProductBtn" class="btn btn-primary">
+                إضافة منتج جديد
+              </button>
+            </div>
+            <div class="products-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>اسم المنتج</th>
+                    <th>السعر</th>
+                    <th>الكمية</th>
+                    <th>التصنيف</th>
+                    <th>الإجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="productsTableBody">
+                  <!-- سيتم ملء هذا الجدول بواسطة JavaScript -->
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- قسم المبيعات -->
+          <section id="sales-section" class="content-section">
+            <div class="section-header">
+              <h2>نقطة البيع (POS)</h2>
+            </div>
+            <div class="pos-container">
+              <div class="products-list">
+                <h3>قائمة المنتجات</h3>
+                <input
+                  type="text"
+                  id="productSearch"
+                  placeholder="ابحث عن منتج..."
+                />
+                <div class="products-grid" id="productsGrid">
+                  <!-- سيتم ملء هذه القائمة بواسطة JavaScript -->
+                </div>
+              </div>
+              <div class="cart-container">
+                <h3>سلة المشتريات</h3>
+                <div class="customer-selection">
+                  <select id="customerSelect">
+                    <option value="">اختر العميل (اختياري)</option>
+                    <!-- سيتم ملء هذا الاختيار بواسطة JavaScript -->
+                  </select>
+                  <button id="addCustomerBtn" class="btn btn-sm">
+                    + عميل جديد
+                  </button>
+                </div>
+                <div class="cart-items" id="cartItems">
+                  <!-- سيتم ملء هذه القائمة بواسطة JavaScript -->
+                </div>
+                <div class="cart-summary">
+                  <div class="summary-row">
+                    <span>المجموع:</span>
+                    <span id="cartTotal">0 ر.س</span>
+                  </div>
+                  <div class="summary-row">
+                    <span>الضريبة (15%):</span>
+                    <span id="cartTax">0 ر.س</span>
+                  </div>
+                  <div class="summary-row total">
+                    <span>الإجمالي:</span>
+                    <span id="cartGrandTotal">0 ر.س</span>
+                  </div>
+                  <button id="checkoutBtn" class="btn checkout-btn">
+                    إتمام البيع
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- قسم المرتجعات -->
+          <section id="returns-section" class="content-section">
+            <div class="section-header">
+              <h2>إدارة المرتجعات</h2>
+            </div>
+            <div class="returns-container">
+              <div class="invoice-selection">
+                <h3>اختر فاتورة للترجيع</h3>
+                <select id="invoiceSelect">
+                  <option value="">اختر الفاتورة</option>
+                  <!-- سيتم ملء هذا الاختيار بواسطة JavaScript -->
+                </select>
+              </div>
+              <div class="return-items" id="returnItems">
+                <!-- سيتم ملء هذه القائمة بواسطة JavaScript -->
+              </div>
+              <div class="return-summary">
+                <div class="summary-row">
+                  <span>المبلغ المرتجع:</span>
+                  <span id="returnTotal">0 ر.س</span>
+                </div>
+                <button id="processReturnBtn" class="btn return-btn">
+                  معالجة المرتجع
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- قسم الفواتير -->
+          <section id="invoices-section" class="content-section">
+            <div class="section-header">
+              <h2>الفواتير</h2>
+            </div>
+            <div class="invoices-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>رقم الفاتورة</th>
+                    <th>التاريخ</th>
+                    <th>العميل</th>
+                    <th>المبلغ</th>
+                    <th>الحالة</th>
+                    <th>الإجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="invoicesTableBody">
+                  <!-- سيتم ملء هذا الجدول بواسطة JavaScript -->
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- قسم العملاء -->
+          <section id="customers-section" class="content-section">
+            <div class="section-header">
+              <h2>إدارة العملاء</h2>
+              <button id="addCustomerBtn" class="btn btn-primary">
+                إضافة عميل جديد
+              </button>
+            </div>
+            <div class="customers-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>اسم العميل</th>
+                    <th>الهاتف</th>
+                    <th>البريد الإلكتروني</th>
+                    <th>عدد المشتريات</th>
+                    <th>الإجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="customersTableBody">
+                  <!-- سيتم ملء هذا الجدول بواسطة JavaScript -->
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- قسم المستخدمين -->
+          <section id="users-section" class="content-section">
+            <div class="section-header">
+              <h2>إدارة المستخدمين</h2>
+              <button id="addUserBtn" class="btn btn-primary">
+                إضافة مستخدم جديد
+              </button>
+            </div>
+            <div class="users-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>اسم المستخدم</th>
+                    <th>البريد الإلكتروني</th>
+                    <th>الدور</th>
+                    <th>الحالة</th>
+                    <th>الإجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="usersTableBody">
+                  <!-- سيتم ملء هذا الجدول بواسطة JavaScript -->
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- قسم التقارير -->
+          <section id="reports-section" class="content-section">
+            <div class="section-header">
+              <h2>التقارير والإحصائيات</h2>
+              <div class="report-filters">
+                <select id="reportPeriod">
+                  <option value="week">أسبوع</option>
+                  <option value="month">شهر</option>
+                  <option value="quarter">ربع سنة</option>
+                  <option value="year">سنة</option>
+                </select>
+              </div>
+            </div>
+            <div class="reports-container">
+              <div class="chart-container">
+                <canvas id="salesChart"></canvas>
+              </div>
+              <div class="chart-container">
+                <canvas id="productsChart"></canvas>
+              </div>
+            </div>
+          </section>
+
+          <!-- قسم النسخ الاحتياطي -->
+          <section id="backup-section" class="content-section">
+            <div class="section-header">
+              <h2>النسخ الاحتياطي</h2>
+            </div>
+            <div class="backup-container">
+              <div class="backup-card">
+                <h3>إنشاء نسخة احتياطية</h3>
+                <p>احفظ جميع بيانات النظام في ملف يمكن استعادته لاحقاً</p>
+                <button id="createBackupBtn" class="btn btn-primary">
+                  إنشاء نسخة احتياطية
+                </button>
+              </div>
+              <div class="backup-card">
+                <h3>استعادة نسخة احتياطية</h3>
+                <p>استعادة البيانات من ملف نسخ احتياطي سابق</p>
+                <input
+                  type="file"
+                  id="restoreFile"
+                  accept=".json"
+                  class="hidden"
+                />
+                <button id="restoreBackupBtn" class="btn btn-warning">
+                  استعادة من ملف
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- نموذج إضافة منتج -->
+    <div id="productModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>إضافة منتج جديد</h2>
+          <span class="close">&times;</span>
+        </div>
+        <form id="productForm" class="modal-form">
+          <div class="input-group">
+            <label for="productName">اسم المنتج</label>
+            <input type="text" id="productName" required />
+          </div>
+          <div class="input-group">
+            <label for="productPrice">السعر (ر.س)</label>
+            <input
+              type="number"
+              id="productPrice"
+              min="0"
+              step="0.01"
+              required
+            />
+          </div>
+          <div class="input-group">
+            <label for="productQuantity">الكمية</label>
+            <input type="number" id="productQuantity" min="0" required />
+          </div>
+          <div class="input-group">
+            <label for="productCategory">التصنيف</label>
+            <input type="text" id="productCategory" />
+          </div>
+          <button type="submit" class="btn btn-primary">حفظ المنتج</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- نموذج إضافة عميل -->
+    <div id="customerModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>إضافة عميل جديد</h2>
+          <span class="close">&times;</span>
+        </div>
+        <form id="customerForm" class="modal-form">
+          <div class="input-group">
+            <label for="customerName">اسم العميل</label>
+            <input type="text" id="customerName" required />
+          </div>
+          <div class="input-group">
+            <label for="customerPhone">رقم الهاتف</label>
+            <input type="tel" id="customerPhone" />
+          </div>
+          <div class="input-group">
+            <label for="customerEmail">البريد الإلكتروني</label>
+            <input type="email" id="customerEmail" />
+          </div>
+          <button type="submit" class="btn btn-primary">حفظ العميل</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- نموذج إضافة مستخدم -->
+    <div id="userModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>إضافة مستخدم جديد</h2>
+          <span class="close">&times;</span>
+        </div>
+        <form id="userForm" class="modal-form">
+          <div class="input-group">
+            <label for="userName">اسم المستخدم</label>
+            <input type="text" id="userName" required />
+          </div>
+          <div class="input-group">
+            <label for="userEmail">البريد الإلكتروني</label>
+            <input type="email" id="userEmail" required />
+          </div>
+          <div class="input-group">
+            <label for="userPassword">كلمة المرور</label>
+            <input type="password" id="userPassword" required />
+          </div>
+          <div class="input-group">
+            <label for="userRole">الدور</label>
+            <select id="userRole" required>
+              <option value="admin">مدير</option>
+              <option value="cashier">كاشير</option>
+              <option value="viewer">مشاهد</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary">حفظ المستخدم</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- نموذج الفاتورة -->
+    <div id="invoiceModal" class="modal">
+      <div class="modal-content invoice-print">
+        <div class="modal-header">
+          <h2>فاتورة البيع</h2>
+          <span class="close">&times;</span>
+        </div>
+        <div class="invoice-details">
+          <div class="invoice-header">
+            <div class="invoice-info">
+              <p>
+                <strong>رقم الفاتورة:</strong> <span id="invoiceNumber"></span>
+              </p>
+              <p><strong>التاريخ:</strong> <span id="invoiceDate"></span></p>
+              <p><strong>العميل:</strong> <span id="invoiceCustomer"></span></p>
+            </div>
+            <div class="store-info">
+              <h3>اسم المتجر</h3>
+              <p>عنوان المتجر</p>
+              <p>هاتف: 0123456789</p>
+            </div>
+          </div>
+          <div class="invoice-body">
+            <table>
+              <thead>
+                <tr>
+                  <th>المنتج</th>
+                  <th>الكمية</th>
+                  <th>السعر</th>
+                  <th>المجموع</th>
+                </tr>
+              </thead>
+              <tbody id="invoiceItems">
+                <!-- سيتم ملء هذا الجدول بواسطة JavaScript -->
+              </tbody>
+            </table>
+          </div>
+          <div class="invoice-summary">
+            <div class="summary-row">
+              <span>المجموع:</span>
+              <span id="invoiceSubtotal">0 ر.س</span>
+            </div>
+            <div class="summary-row">
+              <span>الضريبة (15%):</span>
+              <span id="invoiceTax">0 ر.س</span>
+            </div>
+            <div class="summary-row total">
+              <span>الإجمالي:</span>
+              <span id="invoiceTotal">0 ر.س</span>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="printInvoiceBtn" class="btn btn-primary">
+            طباعة الفاتورة
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+    <script src="charts.js"></script>
+  </body>
+</html>
